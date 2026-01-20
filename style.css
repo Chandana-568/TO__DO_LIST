@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #0f172a;
+    color: #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 420px;
+    background: #020617;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#todo-input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+#add-button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+}
+
+#add-button:hover {
+    background: #1d4ed8;
+}
+
+#todo-list {
+    list-style: none;
+}
+
+.todo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #020617;
+    border: 1px solid #1e293b;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.todo input[type="checkbox"] {
+    display: none;
+}
+
+.custom-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #64748b;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custom-checkbox img {
+    width: 16px;
+    display: none;
+}
+
+.todo input:checked + .custom-checkbox img {
+    display: block;
+}
+
+.todo-text {
+    flex: 1;
+    cursor: pointer;
+}
+
+.todo input:checked ~ .todo-text {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.delete-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    background-color: red;
+}
+
+.delete-button img {
+    width: 18px;
+}
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 600px) {
+    body {
+        padding-top: 20px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .wrapper {
+        width: 90%;
+        padding: 15px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    #todo-input {
+        width: 100%;
+    }
+
+    #add-button {
+        width: 100%;
+    }
+
+    .todo {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .todo-text {
+        font-size: 0.95rem;
+    }
+
+    .custom-checkbox {
+        width: 20px;
+        height: 20px;
+    }
+
+    .delete-button img {
+        width: 16px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .wrapper {
+        width: 80%;
+    }
+}
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
